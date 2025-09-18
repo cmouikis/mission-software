@@ -1,10 +1,10 @@
-FUNCTION get_hope_3d_dat,species, energy, probe, filename=filename, path=path, ion = ion
+FUNCTION get_hope_3d_dat,species, energy, probe, filename=filename, path=path
 
-;4/26/2018  Got this version from Chris, modified from Andrew's.  Changed it so it reads the path variables.
+; 4/26/2018  Got this version from Chris, modified from Andrew's.  Changed it so it reads the path variables. (SB)
 ; 7/10/2019 Modified so that it includes the counts in the returned structure, so error can be calculated. (LMK)
 ; 7/12/2019 Found some errors in the density routine, I think.  Need to check further. (LMK)
 ; 7/17/2019 Erros in the density calculation fixed (CGM)
-  hope_fac = 0.9
+  hope_fac = 1.0
 
   get_timespan, time_interval
   
@@ -223,10 +223,10 @@ FUNCTION get_hope_3d_dat,species, energy, probe, filename=filename, path=path, i
 
 END
 
-PRO get_rbsp_hope_moments_from_3d, species, probe, energy = energy, filename = filename, mu_spec = mu_spec, path = path, rel04=rel04
+PRO get_rbsp_hope_moments_from_3d, species, probe, energy = energy, filename = filename, mu_spec = mu_spec, path = path
 
   ; Get data
-  data_str = get_hope_3d_dat(species, energy, probe, filename=filename, path=path, rel04=rel04)
+  data_str = get_hope_3d_dat(species, energy, probe, filename=filename, path=path)
 
   ; Set data parameters / labels
   n_time = n_elements(data_str.x)
